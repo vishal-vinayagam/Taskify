@@ -1,0 +1,181 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Premium Widget Edition</title>
+    <meta name="theme-color" content="#111111">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar card">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2>Taskify</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+                <button class="nav-btn" data-target="tasks">Tasks</button>
+                <button class="nav-btn" data-target="widgets">Widgets</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="greeting-area">
+                    <h1 id="greeting">Good Morning</h1>
+                    <p id="current-date">Loading date...</p>
+                </div>
+                <div class="time-area card">
+                    <h2 id="current-time">00:00</h2>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="view-section active">
+                <div class="dashboard-grid">
+                    <!-- Stats Card -->
+                    <div class="card stats-card">
+                        <h3>Today's Progress</h3>
+                        <div class="progress-wrapper">
+                            <div class="circular-progress" id="circular-progress">
+                                <span class="progress-value" id="progress-value">0%</span>
+                            </div>
+                            <div class="stats-details">
+                                <p>Completed: <span id="stat-completed" class="accent-text">0</span></p>
+                                <p>Pending: <span id="stat-pending">0</span></p>
+                                <p>Total: <span id="stat-total">0</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Task Card -->
+                    <div class="card next-task-card">
+                        <h3>Next Up</h3>
+                        <div id="next-task-container">
+                            <p class="empty-state">No pending tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="tasks" class="view-section fade-in">
+                <div class="task-controls card">
+                    <div class="control-group">
+                        <input type="text" id="search-input" placeholder="Search tasks...">
+                    </div>
+                    <div class="control-group filters">
+                        <select id="filter-priority">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                        <select id="filter-status">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select id="sort-tasks">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="due-date">Due Date</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="task-creation card">
+                    <form id="task-form">
+                        <input type="hidden" id="edit-task-id">
+                        <div class="input-row">
+                            <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                            <input type="date" id="task-due-date" required>
+                        </div>
+                        <div class="input-row">
+                            <select id="task-priority" required>
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                            <select id="task-category" required>
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="health">Health</option>
+                                <option value="learning">Learning</option>
+                            </select>
+                            <button type="submit" class="btn-primary ripple" id="submit-btn">Add Task</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="linear-progress-container">
+                    <div class="linear-progress-bar" id="linear-progress"></div>
+                </div>
+
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- Widgets Section -->
+            <section id="widgets" class="view-section fade-in">
+                <div class="widgets-container">
+                    <!-- Small Widget -->
+                    <div class="widget-preview">
+                        <h3>Small Widget (2x2)</h3>
+                        <div class="widget widget-sm card">
+                            <div class="widget-header">
+                                <span class="widget-title">Tasks</span>
+                                <span class="widget-count" id="w-sm-count">0</span>
+                            </div>
+                            <div class="widget-progress">
+                                <div class="w-circular" id="w-sm-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medium Widget -->
+                    <div class="widget-preview">
+                        <h3>Medium Widget (4x2)</h3>
+                        <div class="widget widget-md card">
+                            <div class="widget-left">
+                                <h4 id="w-md-day">Day</h4>
+                                <h2 id="w-md-date">Date</h2>
+                            </div>
+                            <div class="widget-right">
+                                <p>Next:</p>
+                                <h4 id="w-md-next" class="text-truncate">No tasks</h4>
+                                <div class="w-linear-bg">
+                                    <div class="w-linear-fill" id="w-md-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Large Widget -->
+                    <div class="widget-preview">
+                        <h3>Large Widget (4x4)</h3>
+                        <div class="widget widget-lg card">
+                            <div class="widget-lg-header">
+                                <h3>Overview</h3>
+                                <span class="accent-text" id="w-lg-percent">0%</span>
+                            </div>
+                            <ul class="widget-list" id="w-lg-list">
+                                <!-- List injected via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
